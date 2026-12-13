@@ -1,0 +1,661 @@
+@import "tailwindcss";
+
+@theme {
+  --color-t-canvas: var(--t-canvas);
+  --color-t-primary: var(--t-primary);
+  --color-t-secondary: var(--t-secondary);
+  --color-t-muted: var(--t-muted);
+  --color-t-placeholder: var(--t-placeholder);
+  --color-t-accent: var(--t-accent);
+  --color-t-accent-hover: var(--t-accent-hover);
+  --color-t-accent-fg: var(--t-accent-fg);
+  --color-t-accent-soft: var(--t-accent-soft);
+  --color-t-accent-medium: var(--t-accent-medium);
+  --color-t-accent-border: var(--t-accent-border);
+  --color-t-surface: var(--t-surface);
+  --color-t-surface-hover: var(--t-surface-hover);
+  --color-t-elevated: var(--t-elevated);
+  --color-t-track: var(--t-track);
+  --color-t-border: var(--t-border);
+  --color-t-border-subtle: var(--t-border-subtle);
+  --color-t-border-strong: var(--t-border-strong);
+  --color-t-sticky: var(--t-sticky);
+  --color-t-sticky-hover: var(--t-sticky-hover);
+  --color-t-sticky-active: var(--t-sticky-active);
+  --color-t-divider-bg: var(--t-divider-bg);
+}
+
+/* =========================================================================
+   1. APPLE LIQUID GLASS (DARK) — macOS Tahoe / iOS Dark Liquid Glass
+   ========================================================================= */
+:root,
+html[data-theme="obsidian-glass"] {
+  color-scheme: dark;
+  --t-canvas: #06080E;
+  --t-wallpaper:
+    radial-gradient(ellipse 68% 54% at 16% 12%, rgba(56, 189, 248, 0.16), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 86% 84%, rgba(99, 102, 241, 0.14), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 52% 46%, rgba(20, 184, 166, 0.08), transparent 70%),
+    linear-gradient(180deg, #070A12 0%, #05060B 100%);
+
+  --t-primary: #FAFAFA;
+  --t-secondary: rgba(235, 238, 248, 0.72);
+  --t-muted: rgba(200, 206, 224, 0.48);
+  --t-placeholder: rgba(200, 206, 224, 0.36);
+
+  --t-accent: #38BDF8;
+  --t-accent-hover: #7DD3FC;
+  --t-accent-fg: #041019;
+  --t-accent-soft: rgba(56, 189, 248, 0.16);
+  --t-accent-medium: rgba(56, 189, 248, 0.28);
+  --t-accent-border: rgba(125, 211, 252, 0.42);
+  --t-accent-glow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+    0 6px 22px -4px rgba(56, 189, 248, 0.38);
+
+  --t-heat-0: rgba(255, 255, 255, 0.055);
+  --t-heat-future: rgba(255, 255, 255, 0.02);
+  --t-heat-1: rgba(56, 189, 248, 0.22);
+  --t-heat-2: rgba(56, 189, 248, 0.44);
+  --t-heat-3: rgba(56, 189, 248, 0.72);
+  --t-heat-4: #38BDF8;
+
+  --t-surface: rgba(255, 255, 255, 0.05);
+  --t-surface-hover: rgba(255, 255, 255, 0.095);
+  --t-elevated: rgba(255, 255, 255, 0.14);
+  --t-track: rgba(255, 255, 255, 0.08);
+
+  --t-border: rgba(255, 255, 255, 0.13);
+  --t-border-subtle: rgba(255, 255, 255, 0.07);
+  --t-border-strong: rgba(255, 255, 255, 0.24);
+
+  --t-panel-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.095) 0%,
+    rgba(255, 255, 255, 0.035) 48%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  --t-panel-blur: 34px;
+  --t-panel-saturate: 195%;
+  --t-panel-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.05),
+    0 24px 64px -16px rgba(0, 0, 0, 0.68),
+    0 4px 16px -2px rgba(0, 0, 0, 0.35);
+
+  --t-sidebar-bg: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.03) 55%,
+    rgba(255, 255, 255, 0.055) 100%
+  );
+  --t-drawer-bg: linear-gradient(
+    155deg,
+    rgba(22, 26, 38, 0.72) 0%,
+    rgba(12, 15, 24, 0.64) 100%
+  );
+  --t-modal-bg: linear-gradient(
+    150deg,
+    rgba(28, 32, 46, 0.76) 0%,
+    rgba(14, 17, 26, 0.72) 100%
+  );
+  --t-modal-header-bg: rgba(20, 24, 35, 0.68);
+  --t-backdrop-bg: rgba(3, 5, 10, 0.58);
+  --t-select-option-bg: #121520;
+
+  --t-sticky: rgba(14, 18, 28, 0.82);
+  --t-sticky-hover: rgba(20, 25, 38, 0.88);
+  --t-sticky-active: rgba(16, 32, 44, 0.9);
+  --t-divider-bg: rgba(15, 19, 30, 0.9);
+
+  --t-orb-1: rgba(56, 189, 248, 0.14);
+  --t-orb-2: rgba(99, 102, 241, 0.12);
+  --t-orb-3: rgba(45, 212, 191, 0.08);
+  --t-stripe-line: rgba(255, 255, 255, 0.048);
+  --t-stripe-bg: rgba(255, 255, 255, 0.012);
+  --t-scroll-thumb: rgba(255, 255, 255, 0.18);
+  --t-float-gap: 12px;
+  --t-float-radius: 24px;
+}
+
+/* =========================================================================
+   2. APPLE LIQUID GLASS (LIGHT) — Daylight Frosted iOS / macOS Translucent Glass
+   ========================================================================= */
+html[data-theme="white-glass"] {
+  color-scheme: light;
+  --t-canvas: #DCE6F2;
+  --t-wallpaper:
+    radial-gradient(ellipse 70% 55% at 12% 10%, rgba(56, 189, 248, 0.28), transparent 62%),
+    radial-gradient(ellipse 65% 55% at 88% 85%, rgba(129, 140, 248, 0.24), transparent 62%),
+    radial-gradient(ellipse 55% 50% at 55% 35%, rgba(255, 255, 255, 0.85), transparent 68%),
+    linear-gradient(160deg, #E6EEF8 0%, #D5E1F0 50%, #E2EBF6 100%);
+
+  --t-primary: #0F172A;
+  --t-secondary: rgba(15, 23, 42, 0.66);
+  --t-muted: rgba(15, 23, 42, 0.46);
+  --t-placeholder: rgba(15, 23, 42, 0.36);
+
+  --t-accent: #007AFF;
+  --t-accent-hover: #0063D1;
+  --t-accent-fg: #FFFFFF;
+  --t-accent-soft: rgba(0, 122, 255, 0.12);
+  --t-accent-medium: rgba(0, 122, 255, 0.22);
+  --t-accent-border: rgba(0, 122, 255, 0.34);
+  --t-accent-glow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.55),
+    0 8px 20px -4px rgba(0, 122, 255, 0.32);
+
+  --t-heat-0: rgba(15, 23, 42, 0.065);
+  --t-heat-future: rgba(15, 23, 42, 0.025);
+  --t-heat-1: rgba(0, 122, 255, 0.2);
+  --t-heat-2: rgba(0, 122, 255, 0.42);
+  --t-heat-3: rgba(0, 122, 255, 0.72);
+  --t-heat-4: #007AFF;
+
+  --t-surface: rgba(255, 255, 255, 0.46);
+  --t-surface-hover: rgba(255, 255, 255, 0.72);
+  --t-elevated: rgba(255, 255, 255, 0.88);
+  --t-track: rgba(15, 23, 42, 0.08);
+
+  --t-border: rgba(255, 255, 255, 0.78);
+  --t-border-subtle: rgba(15, 23, 42, 0.06);
+  --t-border-strong: rgba(255, 255, 255, 0.96);
+
+  --t-panel-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.44) 52%,
+    rgba(255, 255, 255, 0.62) 100%
+  );
+  --t-panel-blur: 34px;
+  --t-panel-saturate: 200%;
+  --t-panel-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.95),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.45),
+    0 20px 50px -16px rgba(15, 23, 42, 0.14),
+    0 4px 14px -2px rgba(15, 23, 42, 0.06);
+
+  --t-sidebar-bg: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 255, 255, 0.42) 55%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  --t-drawer-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(244, 248, 255, 0.64) 100%
+  );
+  --t-modal-bg: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(245, 249, 255, 0.74) 100%
+  );
+  --t-modal-header-bg: rgba(255, 255, 255, 0.72);
+  --t-backdrop-bg: rgba(15, 23, 42, 0.24);
+  --t-select-option-bg: #FFFFFF;
+
+  --t-sticky: rgba(242, 247, 254, 0.82);
+  --t-sticky-hover: rgba(250, 252, 255, 0.9);
+  --t-sticky-active: rgba(228, 241, 255, 0.9);
+  --t-divider-bg: rgba(240, 246, 253, 0.9);
+
+  --t-orb-1: rgba(56, 189, 248, 0.25);
+  --t-orb-2: rgba(129, 140, 248, 0.2);
+  --t-orb-3: rgba(45, 212, 191, 0.18);
+  --t-stripe-line: rgba(15, 23, 42, 0.05);
+  --t-stripe-bg: rgba(255, 255, 255, 0.2);
+  --t-scroll-thumb: rgba(15, 23, 42, 0.18);
+  --t-float-gap: 12px;
+  --t-float-radius: 24px;
+}
+
+/* =========================================================================
+   3. VISION-OS SPATIAL GLASS — Frosted Titanium Spatial Windows
+   ========================================================================= */
+html[data-theme="spatial-glass"] {
+  color-scheme: dark;
+  --t-canvas: #0E131F;
+  --t-wallpaper:
+    radial-gradient(ellipse 72% 58% at 15% 18%, rgba(45, 212, 191, 0.24), transparent 62%),
+    radial-gradient(ellipse 68% 54% at 84% 20%, rgba(56, 189, 248, 0.22), transparent 62%),
+    radial-gradient(ellipse 65% 60% at 60% 88%, rgba(139, 92, 246, 0.2), transparent 64%),
+    linear-gradient(160deg, #101726 0%, #0C101B 55%, #131B2E 100%);
+
+  --t-primary: #FFFFFF;
+  --t-secondary: rgba(241, 245, 249, 0.76);
+  --t-muted: rgba(226, 232, 240, 0.52);
+  --t-placeholder: rgba(226, 232, 240, 0.4);
+
+  --t-accent: #2DD4BF;
+  --t-accent-hover: #5EEAD4;
+  --t-accent-fg: #042F2E;
+  --t-accent-soft: rgba(45, 212, 191, 0.18);
+  --t-accent-medium: rgba(45, 212, 191, 0.32);
+  --t-accent-border: rgba(94, 234, 212, 0.46);
+  --t-accent-glow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.5),
+    0 8px 24px -4px rgba(45, 212, 191, 0.4);
+
+  --t-heat-0: rgba(255, 255, 255, 0.08);
+  --t-heat-future: rgba(255, 255, 255, 0.03);
+  --t-heat-1: rgba(45, 212, 191, 0.24);
+  --t-heat-2: rgba(45, 212, 191, 0.46);
+  --t-heat-3: rgba(45, 212, 191, 0.74);
+  --t-heat-4: #2DD4BF;
+
+  --t-surface: rgba(255, 255, 255, 0.08);
+  --t-surface-hover: rgba(255, 255, 255, 0.14);
+  --t-elevated: rgba(255, 255, 255, 0.2);
+  --t-track: rgba(255, 255, 255, 0.1);
+
+  --t-border: rgba(255, 255, 255, 0.2);
+  --t-border-subtle: rgba(255, 255, 255, 0.09);
+  --t-border-strong: rgba(255, 255, 255, 0.34);
+
+  --t-panel-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.065) 50%,
+    rgba(255, 255, 255, 0.11) 100%
+  );
+  --t-panel-blur: 40px;
+  --t-panel-saturate: 210%;
+  --t-panel-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.36),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+    0 28px 70px -16px rgba(0, 0, 0, 0.62),
+    0 6px 20px -2px rgba(0, 0, 0, 0.32);
+
+  --t-sidebar-bg: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.06) 55%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  --t-drawer-bg: linear-gradient(
+    155deg,
+    rgba(36, 46, 68, 0.68) 0%,
+    rgba(20, 27, 44, 0.6) 100%
+  );
+  --t-modal-bg: linear-gradient(
+    150deg,
+    rgba(42, 52, 76, 0.74) 0%,
+    rgba(22, 29, 46, 0.68) 100%
+  );
+  --t-modal-header-bg: rgba(30, 39, 58, 0.65);
+  --t-backdrop-bg: rgba(5, 8, 16, 0.54);
+  --t-select-option-bg: #172033;
+
+  --t-sticky: rgba(22, 31, 48, 0.76);
+  --t-sticky-hover: rgba(30, 41, 62, 0.84);
+  --t-sticky-active: rgba(22, 48, 56, 0.86);
+  --t-divider-bg: rgba(20, 28, 44, 0.88);
+
+  --t-orb-1: rgba(45, 212, 191, 0.2);
+  --t-orb-2: rgba(56, 189, 248, 0.18);
+  --t-orb-3: rgba(139, 92, 246, 0.15);
+  --t-stripe-line: rgba(255, 255, 255, 0.06);
+  --t-stripe-bg: rgba(255, 255, 255, 0.02);
+  --t-scroll-thumb: rgba(255, 255, 255, 0.24);
+  --t-float-gap: 12px;
+  --t-float-radius: 24px;
+}
+
+/* =========================================================================
+   4. CARBON MINIMAL (Flat Matte Dark Minimalism — Zero Blur)
+   ========================================================================= */
+html[data-theme="minimal-dark"] {
+  color-scheme: dark;
+  --t-canvas: #0C0C0E;
+  --t-wallpaper: none;
+  --t-primary: #F4F4F5;
+  --t-secondary: #A1A1AA;
+  --t-muted: #71717A;
+  --t-placeholder: #52525B;
+
+  --t-accent: #10B981;
+  --t-accent-hover: #34D399;
+  --t-accent-fg: #052E16;
+  --t-accent-soft: rgba(16, 185, 129, 0.13);
+  --t-accent-medium: rgba(16, 185, 129, 0.25);
+  --t-accent-border: rgba(16, 185, 129, 0.34);
+  --t-accent-glow: none;
+
+  --t-heat-0: #1C1C21;
+  --t-heat-future: #141418;
+  --t-heat-1: rgba(16, 185, 129, 0.22);
+  --t-heat-2: rgba(16, 185, 129, 0.44);
+  --t-heat-3: rgba(16, 185, 129, 0.72);
+  --t-heat-4: #10B981;
+
+  --t-surface: #16161A;
+  --t-surface-hover: #1D1D23;
+  --t-elevated: #23232A;
+  --t-track: #222228;
+
+  --t-border: #24242B;
+  --t-border-subtle: #1C1C22;
+  --t-border-strong: #34343E;
+
+  --t-panel-bg: #121215;
+  --t-panel-blur: 0px;
+  --t-panel-saturate: 100%;
+  --t-panel-shadow: none;
+
+  --t-sidebar-bg: #0F0F12;
+  --t-drawer-bg: #121215;
+  --t-modal-bg: #141418;
+  --t-modal-header-bg: #141418;
+  --t-backdrop-bg: rgba(0, 0, 0, 0.72);
+  --t-select-option-bg: #141418;
+
+  --t-sticky: #121215;
+  --t-sticky-hover: #17171C;
+  --t-sticky-active: #121F1B;
+  --t-divider-bg: #121215;
+
+  --t-orb-1: transparent;
+  --t-orb-2: transparent;
+  --t-orb-3: transparent;
+  --t-stripe-line: rgba(255, 255, 255, 0.032);
+  --t-stripe-bg: #0F0F12;
+  --t-scroll-thumb: #2A2A32;
+  --t-float-gap: 0px;
+  --t-float-radius: 0px;
+}
+
+/* =========================================================================
+   5. STUDIO MINIMAL (Clean Gallery-Paper Daylight Minimalism — Zero Blur)
+   ========================================================================= */
+html[data-theme="minimal-light"] {
+  color-scheme: light;
+  --t-canvas: #F7F7F5;
+  --t-wallpaper: none;
+  --t-primary: #18181B;
+  --t-secondary: #52525B;
+  --t-muted: #71717A;
+  --t-placeholder: #A1A1AA;
+
+  --t-accent: #059669;
+  --t-accent-hover: #047857;
+  --t-accent-fg: #FFFFFF;
+  --t-accent-soft: rgba(5, 150, 105, 0.1);
+  --t-accent-medium: rgba(5, 150, 105, 0.2);
+  --t-accent-border: rgba(5, 150, 105, 0.3);
+  --t-accent-glow: none;
+
+  --t-heat-0: #ECECEA;
+  --t-heat-future: #F4F4F2;
+  --t-heat-1: rgba(5, 150, 105, 0.2);
+  --t-heat-2: rgba(5, 150, 105, 0.42);
+  --t-heat-3: rgba(5, 150, 105, 0.7);
+  --t-heat-4: #059669;
+
+  --t-surface: #F3F3F1;
+  --t-surface-hover: #EAEAE7;
+  --t-elevated: #FFFFFF;
+  --t-track: #E5E5E2;
+
+  --t-border: #E4E4E7;
+  --t-border-subtle: #EFEFED;
+  --t-border-strong: #D4D4D8;
+
+  --t-panel-bg: #FFFFFF;
+  --t-panel-blur: 0px;
+  --t-panel-saturate: 100%;
+  --t-panel-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+
+  --t-sidebar-bg: #FBFBF9;
+  --t-drawer-bg: #FFFFFF;
+  --t-modal-bg: #FFFFFF;
+  --t-modal-header-bg: #FFFFFF;
+  --t-backdrop-bg: rgba(24, 24, 27, 0.32);
+  --t-select-option-bg: #FFFFFF;
+
+  --t-sticky: #FFFFFF;
+  --t-sticky-hover: #F8F8F6;
+  --t-sticky-active: #EFF8F4;
+  --t-divider-bg: #FFFFFF;
+
+  --t-orb-1: transparent;
+  --t-orb-2: transparent;
+  --t-orb-3: transparent;
+  --t-stripe-line: rgba(24, 24, 27, 0.045);
+  --t-stripe-bg: #FAFAFA;
+  --t-scroll-thumb: #D4D4D8;
+  --t-float-gap: 0px;
+  --t-float-radius: 0px;
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    background-color: var(--t-canvas);
+    background-image: var(--t-wallpaper);
+    background-attachment: fixed;
+    color: var(--t-primary);
+    margin: 0;
+    padding: 0;
+    letter-spacing: -0.012em;
+    transition: background-color 240ms cubic-bezier(0.32, 0.72, 0, 1), color 180ms ease;
+  }
+
+  ::selection {
+    background-color: var(--t-accent-medium);
+    color: var(--t-primary);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+/* =========================================================================
+   APPLE LIQUID GLASS SURFACE ARCHITECTURE
+   ========================================================================= */
+.apple-canvas-bg {
+  background-color: var(--t-canvas);
+  background-image: var(--t-wallpaper);
+}
+
+.glass-panel {
+  background: var(--t-panel-bg);
+  backdrop-filter: blur(var(--t-panel-blur)) saturate(var(--t-panel-saturate));
+  -webkit-backdrop-filter: blur(var(--t-panel-blur)) saturate(var(--t-panel-saturate));
+  border: 1px solid var(--t-border);
+  box-shadow: var(--t-panel-shadow);
+}
+
+/* Floating macOS Tahoe / visionOS Sidebar Frame on Glass Themes */
+.glass-sidebar {
+  background: var(--t-sidebar-bg);
+  backdrop-filter: blur(var(--t-panel-blur)) saturate(var(--t-panel-saturate));
+  -webkit-backdrop-filter: blur(var(--t-panel-blur)) saturate(var(--t-panel-saturate));
+  margin: var(--t-float-gap) 0 var(--t-float-gap) var(--t-float-gap);
+  height: calc(100vh - (var(--t-float-gap) * 2));
+  border-radius: var(--t-float-radius);
+  border: 1px solid var(--t-border);
+  box-shadow: var(--t-panel-shadow);
+  transition: border-radius 240ms cubic-bezier(0.32, 0.72, 0, 1), margin 240ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html[data-theme="minimal-dark"] .glass-sidebar,
+html[data-theme="minimal-light"] .glass-sidebar {
+  border-top: none;
+  border-bottom: none;
+  border-left: none;
+}
+
+/* Floating Spatial Inspector Drawer on Glass Themes */
+.glass-drawer {
+  background: var(--t-drawer-bg);
+  backdrop-filter: blur(calc(var(--t-panel-blur) * 1.2)) saturate(var(--t-panel-saturate));
+  -webkit-backdrop-filter: blur(calc(var(--t-panel-blur) * 1.2)) saturate(var(--t-panel-saturate));
+  margin: var(--t-float-gap) var(--t-float-gap) var(--t-float-gap) 0;
+  height: calc(100vh - (var(--t-float-gap) * 2));
+  border-radius: var(--t-float-radius);
+  border: 1px solid var(--t-border);
+  box-shadow: var(--t-panel-shadow);
+}
+
+html[data-theme="minimal-dark"] .glass-drawer,
+html[data-theme="minimal-light"] .glass-drawer {
+  border-top: none;
+  border-bottom: none;
+  border-right: none;
+}
+
+.glass-modal {
+  background: var(--t-modal-bg);
+  backdrop-filter: blur(calc(var(--t-panel-blur) * 1.25)) saturate(var(--t-panel-saturate));
+  -webkit-backdrop-filter: blur(calc(var(--t-panel-blur) * 1.25)) saturate(var(--t-panel-saturate));
+  border: 1px solid var(--t-border-strong);
+  box-shadow: var(--t-panel-shadow);
+}
+
+.glass-modal-header {
+  background: var(--t-modal-header-bg);
+  backdrop-filter: blur(var(--t-panel-blur)) saturate(var(--t-panel-saturate));
+  -webkit-backdrop-filter: blur(var(--t-panel-blur)) saturate(var(--t-panel-saturate));
+}
+
+.theme-backdrop {
+  background: var(--t-backdrop-bg);
+}
+
+.glass-subtle {
+  background: var(--t-surface);
+  border: 1px solid var(--t-border);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="minimal-dark"] .glass-subtle,
+html[data-theme="minimal-light"] .glass-subtle {
+  box-shadow: none;
+}
+
+.glass-input {
+  background: var(--t-surface);
+  border: 1px solid var(--t-border);
+  color: var(--t-primary);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 180ms cubic-bezier(0.32, 0.72, 0, 1), background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.glass-input::placeholder {
+  color: var(--t-placeholder);
+}
+
+.glass-input:hover {
+  border-color: var(--t-border-strong);
+}
+
+.glass-input:focus {
+  outline: none;
+  background: var(--t-surface-hover);
+  border-color: var(--t-accent-border);
+  box-shadow: 0 0 0 3px var(--t-accent-soft);
+}
+
+.glass-input option,
+.glass-input optgroup {
+  background-color: var(--t-select-option-bg);
+  color: var(--t-primary);
+}
+
+.accent-glow {
+  box-shadow: var(--t-accent-glow);
+}
+
+/* Apple Capsule Specular Pill Effect */
+.apple-pill-active {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    0 2px 8px -2px rgba(0, 0, 0, 0.18);
+}
+
+html[data-theme="minimal-dark"] .apple-pill-active,
+html[data-theme="minimal-light"] .apple-pill-active {
+  box-shadow: none;
+}
+
+/* Ambient Light Orbs */
+.ambient-orb-1 {
+  background-color: var(--t-orb-1);
+}
+
+.ambient-orb-2 {
+  background-color: var(--t-orb-2);
+}
+
+.ambient-orb-3 {
+  background-color: var(--t-orb-3);
+}
+
+/* Tactile Apple Spring Check-off */
+@keyframes cyanCheckPop {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.7;
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.check-complete-anim {
+  animation: cyanCheckPop 240ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Diagonal hatch for pre-start / unscheduled grid cells */
+.habitify-striped-cell {
+  background-color: var(--t-stripe-bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    var(--t-stripe-line) 6px,
+    var(--t-stripe-line) 7px
+  );
+}
+
+/* Off-Mode protected days */
+.habitify-offmode-cell {
+  background-color: var(--t-accent-soft);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    var(--t-accent-border) 6px,
+    var(--t-accent-border) 7px
+  );
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--t-scroll-thumb);
+  border-radius: 9999px;
+}
