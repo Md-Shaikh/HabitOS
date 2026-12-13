@@ -6,6 +6,8 @@
 ![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)
 
+**Live Demo:** https://md-shaikh.github.io/HabitOS/
+
 A fast, zero-login habit tracker and progress analytics web application featuring **Apple Liquid Glass / visionOS spatial glassmorphism** and distraction-free minimalist themes. All data saves locally in the browser with full CSV and JSON backup/restore support.
 
 ---
